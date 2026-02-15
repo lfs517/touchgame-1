@@ -44,20 +44,20 @@
 
 <h1>🎮 點擊怪獸</h1>
 <p>分數：<span id="score">0</span></p>
-<p>時間：<span id="time">60</span> 秒</p>
+<p>時間：<span id="time">10</span> 秒</p>
 <button onclick="startGame()">開始遊戲</button>
 
 <div id="gameArea"></div>
 
 <script>
 let score = 0;
-let timeLeft = 60;
+let timeLeft = 10;
 let gameInterval;
 let monsterInterval;
 
 function startGame() {
     score = 0;
-    timeLeft = 60;
+    timeLeft = 10;
     document.getElementById("score").textContent = score;
     document.getElementById("time").textContent = timeLeft;
     document.getElementById("gameArea").innerHTML = "";
