@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>點擊怪獸小遊戲</title>
+<style>
+    body {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff);
+        color: white;
+    }
+
+    h1 {
+        margin-top: 20px;
+    }
+
+    #gameArea {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+    }
+
+    .monster {
+        position: absolute;
+        font-size: 40px;
+        cursor: pointer;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎮 點擊怪獸</h1>
+<p>分數：<span id="score">0</span></p>
+<p>時間：<span id="time">10</span> 秒</p>
+<button onclick="startGame()">開始遊戲</button>
+
+<div id="gameArea"></div>
+
+<script>
+let score = 0;
+let timeLeft = 10;
+let gameInterval;
+let monsterInterval;
+
+function startGame() {
+    score = 0;
+    timeLeft = 10;
+    document.getElementById("score").textContent = score;
+    document.getElementById("time").textContent = timeLeft;
+    document.getElementById("gameArea").innerHTML = "";
+
+    gameInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) {
+            clearInterval(gameInterval);
+            clearInterval(monsterInterval);
+            alert("遊戲結束！你的分數是：" + score);
+        }
+    }, 1000);
+
+    monsterInterval = setInterval(createMonster, 800);
+}
+
+function createMonster() {
+    const gameArea = document.getElementById("gameArea");
+    const monster = document.createElement("div");
+    monster.classList.add("monster");
+    monster.textContent = "👾";
+
+    monster.style.left = Math.random() * 260 + "px";
+    monster.style.top = Math.random() * 260 + "px";
+
+    monster.onclick = function() {
+        score++;
+        document.getElementById("score").textContent = score;
+        gameArea.removeChild(monster);
+    };
+
+    gameArea.appendChild(monster);
+
+    setTimeout(() => {
+        if (monster.parentNode === gameArea) {
+            gameArea.removeChild(monster);
+        }
+    }, 800);
+}
+</script>
+
+</body>
+</html>
