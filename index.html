@@ -9,7 +9,11 @@
         font-family: Arial, sans-serif;
         background: linear-gradient(135deg, #89f7fe, #66a6ff);
         color: white;
-    }
+   <a href="index.html">
+  <button style="position:fixed; top:10px; left:10px; padding:10px 20px; font-size:16px; border-radius:8px; background:#ff6a00; color:white; border:none; cursor:pointer;">
+    🏠 返回首頁
+  </button>
+</a> }
 
     h1 {
         margin-top: 20px;
@@ -79,7 +83,7 @@ function createMonster() {
     const gameArea = document.getElementById("gameArea");
     const monster = document.createElement("div");
     monster.classList.add("monster");
-    monster.textContent = "😈";
+    monster.textContent = "👾";
 
     monster.style.left = Math.random() * 260 + "px";
     monster.style.top = Math.random() * 260 + "px";
@@ -98,7 +102,6 @@ function createMonster() {
         }
     }, 800);
 }
-    1.0 by Chat GPT
 </script>
 
 </body>
